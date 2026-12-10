@@ -10,6 +10,29 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+- [What is a price tracker?](#what-is-a-price-tracker)
+- [Project requirements](#project-requirements)
+- [Reading a list of product URLs](#reading-a-list-of-product-urls)
+- [Scraping the prices](#scraping-the-prices)
+- [Saving the output](#saving-the-output)
+- [Sending email alerts](#sending-email-alerts)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is a price tracker?
+
+A price tracker is a script that reads a list of product pages on a schedule, pulls the current
+price out of each one, and tells you when something changes. It is the smallest useful web scraping
+project: one field, many pages, repeated over time.
+
+This guide builds one in Python end to end — reading URLs from a file, fetching and parsing each
+page, writing the results out, and emailing an alert when a price moves. The part that breaks first
+in production is not the parsing but the fetching, which is where proxies or an API come in once you
+are watching more than a handful of pages.
+
 ## Project requirements
 
 The following price monitoring script works with Python version 3.6 and above. The recommended libraries are as follows:
@@ -201,3 +224,62 @@ Execute this function to run the entire code.
 If you wish to run this automatically at certain intervals, use cronjob on macOS/Linux or Task Scheduler on Windows. 
 
 Alternatively, you can also deploy this price monitoring script on any cloud service environment.
+
+## Practical use cases
+
+| Use case | What the tracker gives you |
+| --- | --- |
+| Competitor price monitoring | The same SKUs across rival stores, side by side |
+| Repricing rules | A trigger when a competitor crosses your threshold |
+| MAP compliance | Alerts when a reseller advertises below the agreed price |
+| Personal deal watching | An email the moment a wishlist item drops |
+| Promotion tracking | A price history that shows when discounts actually run |
+| Supplier cost checks | Input prices recorded over time rather than guessed |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How often should the tracker run?
+
+Often enough to catch the changes you care about, and no more. Hourly suits fast-moving retail;
+daily is plenty for most catalogues, and it is far gentler on the target.
+
+### Why did my script stop returning prices?
+
+Usually the fetch, not the parser. Print the HTML you actually received: a challenge page and a
+redesigned page both yield an empty selector, and only one of them is fixed by new CSS.
+
+### Do I need proxies for this?
+
+Not for a few pages from one address. As soon as the list grows or the schedule tightens, repeated
+requests from one IP are the thing that gets noticed.
+
+### Can it track more than one site?
+
+Yes, but each site needs its own selector. Keep the fetch-and-alert logic shared and the parsing
+per-site.
+
+### How do I store price history?
+
+Append rather than overwrite — a row per product per run. The alerting logic then compares the last
+two rows instead of holding state in memory.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-build-a-price-tracker&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
